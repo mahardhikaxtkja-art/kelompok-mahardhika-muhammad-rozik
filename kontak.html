@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <title>Kontak - Cafe Mas Amba</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+    <div class="logo"><img src="image/barista coffe.png" alt="" width="60px"> Cafe Mas Amba</div>
+    <nav>
+        <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="about.html">About</a></li>
+            <li><a href="kontak.html">Kontak</a></li>
+        </ul>
+    </nav>
+</header>
+
+<section id="contact" class="page">
+    <div class="contact-wrapper">
+      <div class="contact-header">
+        <h2>Connect With Us</h2>
+        <p>kopi kuentel khas ngawi.</p>
+      </div>
+      <div class="contact-container">
+        <div class="contact-card-box">
+          <div class="contact-card">
+            <div class="contact-icon">📱</div>
+            <h3>WhatsApp</h3>
+            <p>Respon cepat pemesanan:</p>
+            <a href="https://wa.me/6289667242105" class="wa-number" target="_blank">089667242105</a>
+          </div>
+          <div class="contact-card">
+            <div class="contact-icon">📍</div>
+            <h3>Location</h3>
+            <p>Ngawi, Pitu</p>
+          </div>
+        </div>
+        <form class="contact-form" id="contactForm">
+          <h3>Kirim Pesan</h3>
+          <input id="nameInput" type="text" placeholder="Nama Anda" required>
+          <input id="emailInput" type="email" placeholder="Email" required>
+          <textarea id="messageInput" placeholder="Pesan Anda..." rows="4" required></textarea>
+          <div class="form-message" id="formMessage" aria-live="polite"></div>
+          <button type="submit" class="btn">Kirim Sekarang</button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+<footer>
+    <div class="container">
+        <p>&copy; 2026 Cafe Mas Amba</p>
+    </div>
+</footer>
+
+<script>
+  const contactForm = document.getElementById('contactForm');
+  const nameInput = document.getElementById('nameInput');
+  const emailInput = document.getElementById('emailInput');
+  const messageInput = document.getElementById('messageInput');
+  const formMessage = document.getElementById('formMessage');
+
+  contactForm.addEventListener('submit', function(event) {
+    event.preventDefault();
+
+    const nameValue = nameInput.value.trim();
+    const emailValue = emailInput.value.trim();
+    const messageValue = messageInput.value.trim();
+
+    if (!nameValue || !emailValue || !messageValue) {
+      formMessage.textContent = 'Mohon isi semua kolom sebelum mengirim pesan.';
+      formMessage.className = 'form-message error';
+      return;
+    }
+
+    const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+    if (!emailPattern.test(emailValue)) {
+      formMessage.textContent = 'Format email tidak valid. Silakan cek kembali.';
+      formMessage.className = 'form-message error';
+      emailInput.focus();
+      return;
+    }
+
+    formMessage.textContent = 'Pesan berhasil dikirim! Kami akan segera menghubungi Anda.';
+    formMessage.className = 'form-message success';
+
+    contactForm.reset();
+  });
+</script>
+
+</body>
+</html>
